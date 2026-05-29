@@ -2,27 +2,46 @@
 # ABOUTME: launches a scattered volley of homing missiles toward it.
 extends Node3D
 
-@export var missile_count: int = 12
-@export var spread_deg: float = 45.0
+@export var missile_count: int = 16
+@export var spread_deg: float = 75.0
 @export var aim_distance: float = 200.0
 @export var cooldown: float = 0.6
+@export var missile_speed: float = 35.0
+@export var missile_turn_rate_deg: float = 160.0
+@export var show_aim_ray: bool = true
 
 var _cooldown_left: float = 0.0
 var _seed: int = 0
 
 @onready var camera: Camera3D = get_viewport().get_camera_3d()
 
+var _aim_line: MeshInstance3D
+var _aim_mesh: ImmediateMesh
+
+func _ready() -> void:
+	_aim_mesh = ImmediateMesh.new()
+	_aim_line = MeshInstance3D.new()
+	_aim_line.mesh = _aim_mesh
+	_aim_line.top_level = true  # draw in world coords, ignore the weapon's transform
+	var mat := StandardMaterial3D.new()
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.albedo_color = Color(0.2, 1.0, 0.3)
+	mat.no_depth_test = true
+	_aim_line.material_override = mat
+	add_child(_aim_line)
+
 func _process(delta: float) -> void:
 	_cooldown_left = max(0.0, _cooldown_left - delta)
-	if Input.is_action_pressed("fire") and _cooldown_left <= 0.0:
+	_update_aim_ray()
+	# Only fire in "fly mode" so clicking the debug panel doesn't launch a salvo.
+	if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED \
+			and Input.is_action_pressed("fire") and _cooldown_left <= 0.0:
 		_fire()
 		_cooldown_left = cooldown
 
 func _fire() -> void:
-	if camera == null:
-		camera = get_viewport().get_camera_3d()
-		if camera == null:
-			return
+	if not _ensure_camera():
+		return
 
 	var aim_point := _crosshair_aim_point()
 	var aim_dir := (aim_point - global_position).normalized()
@@ -34,7 +53,24 @@ func _fire() -> void:
 		var missile := missile_scene.instantiate()
 		get_tree().current_scene.add_child(missile)
 		missile.global_position = global_position
+		missile.speed = missile_speed
+		missile.turn_rate_deg = missile_turn_rate_deg
 		missile.launch(aim_point, heading)
+
+func _update_aim_ray() -> void:
+	_aim_mesh.clear_surfaces()
+	if not show_aim_ray or not _ensure_camera():
+		return
+	var aim_point := _crosshair_aim_point()
+	_aim_mesh.surface_begin(Mesh.PRIMITIVE_LINES)
+	_aim_mesh.surface_add_vertex(global_position)
+	_aim_mesh.surface_add_vertex(aim_point)
+	_aim_mesh.surface_end()
+
+func _ensure_camera() -> bool:
+	if camera == null:
+		camera = get_viewport().get_camera_3d()
+	return camera != null
 
 func _crosshair_aim_point() -> Vector3:
 	var center := get_viewport().get_visible_rect().size * 0.5
