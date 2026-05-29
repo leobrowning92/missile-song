@@ -9,8 +9,10 @@ extends Node3D
 @export var missile_speed: float = 20.0
 @export var missile_turn_rate_deg: float = 100.0
 @export var fire_jitter: float = 0.25  # max random launch delay per missile, seconds
-@export var corkscrew_amount: float = 0.05
-@export var corkscrew_freq: float = 9.0
+@export var corkscrew_amount: float = 0.05      # mean helix radius
+@export var corkscrew_amount_jitter: float = 0.02  # +/- variation per missile
+@export var corkscrew_freq: float = 9.0         # mean helix rate
+@export var corkscrew_freq_jitter: float = 4.0     # +/- variation per missile
 @export var show_aim_ray: bool = true
 
 var _cooldown_left: float = 0.0
@@ -60,8 +62,8 @@ func _fire() -> void:
 		missile.global_position = global_position
 		missile.speed = missile_speed
 		missile.turn_rate_deg = missile_turn_rate_deg
-		missile.corkscrew_amount = corkscrew_amount
-		missile.corkscrew_freq = corkscrew_freq
+		missile.corkscrew_amount = max(0.0, corkscrew_amount + rng.randf_range(-corkscrew_amount_jitter, corkscrew_amount_jitter))
+		missile.corkscrew_freq = max(0.0, corkscrew_freq + rng.randf_range(-corkscrew_freq_jitter, corkscrew_freq_jitter))
 		var delay := rng.randf_range(0.0, fire_jitter)
 		var phase := rng.randf_range(0.0, TAU)
 		missile.launch(aim_point, heading, delay, phase)
