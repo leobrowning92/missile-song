@@ -1,5 +1,5 @@
-# ABOUTME: A homing missile — launches on a scattered heading after a small delay,
-# ABOUTME: corkscrews while curving toward a target point, hit-tests via raycast.
+# ABOUTME: A homing missile — launches on a scattered heading, corkscrews while
+# ABOUTME: curving toward a target point, and hit-tests via segment raycast.
 extends Node3D
 
 @export var speed: float = 20.0
@@ -12,7 +12,6 @@ extends Node3D
 var _heading: Vector3 = Vector3.FORWARD
 var _target_point: Vector3 = Vector3.ZERO
 var _age: float = 0.0
-var _launch_delay: float = 0.0
 var _phase: float = 0.0
 
 @onready var trail: MeshInstance3D = $Trail
@@ -21,11 +20,10 @@ var _smoke
 
 # Launch from the current position toward `target_point`, starting off on a
 # scattered `initial_heading` so the salvo fans out before curving back in.
-# `delay` staggers the launch; `phase` desyncs the corkscrew between missiles.
-func launch(target_point: Vector3, initial_heading: Vector3, delay: float = 0.0, phase: float = 0.0) -> void:
+# `phase` desyncs the corkscrew between missiles.
+func launch(target_point: Vector3, initial_heading: Vector3, phase: float = 0.0) -> void:
 	_target_point = target_point
 	_heading = initial_heading.normalized()
-	_launch_delay = delay
 	_phase = phase
 
 func _ready() -> void:
@@ -34,8 +32,6 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	_age += delta
-	if _age < _launch_delay:
-		return  # held on the rail before launch
 	if _age >= lifetime:
 		_finish()
 		queue_free()

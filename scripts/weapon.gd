@@ -8,8 +8,8 @@ extends Node3D
 @export var cooldown: float = 0.6
 @export var missile_speed: float = 20.0
 @export var missile_turn_rate_deg: float = 100.0
-@export var fire_jitter: float = 0.25  # max random launch delay per missile, seconds
-@export var corkscrew_amount: float = 0.05      # mean helix radius
+@export var fire_jitter: float = 0.5  # max random launch delay per missile, seconds
+@export var corkscrew_amount: float = 0.02      # mean helix radius
 @export var corkscrew_amount_jitter: float = 0.02  # +/- variation per missile
 @export var corkscrew_freq: float = 9.0         # mean helix rate
 @export var corkscrew_freq_jitter: float = 4.0     # +/- variation per missile
@@ -17,6 +17,10 @@ extends Node3D
 
 var _cooldown_left: float = 0.0
 var _seed: int = 0
+# Launches waiting out their fire-jitter delay. Each spawns from the weapon's
+# live position when its timer expires, so missiles always come off the moving
+# character rather than from where it was at click time.
+var _pending: Array = []
 
 @onready var camera: Camera3D = get_viewport().get_camera_3d()
 
@@ -38,6 +42,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	_cooldown_left = max(0.0, _cooldown_left - delta)
 	_update_aim_ray()
+	_release_pending(delta)
 	# Only fire in "fly mode" so clicking the debug panel doesn't launch a salvo.
 	if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED \
 			and Input.is_action_pressed("fire") and _cooldown_left <= 0.0:
@@ -55,18 +60,37 @@ func _fire() -> void:
 
 	var rng := RandomNumberGenerator.new()
 	rng.seed = _seed
-	var missile_scene := preload("res://scenes/missile.tscn")
 	for heading in headings:
-		var missile := missile_scene.instantiate()
-		get_tree().current_scene.add_child(missile)
-		missile.global_position = global_position
-		missile.speed = missile_speed
-		missile.turn_rate_deg = missile_turn_rate_deg
-		missile.corkscrew_amount = max(0.0, corkscrew_amount + rng.randf_range(-corkscrew_amount_jitter, corkscrew_amount_jitter))
-		missile.corkscrew_freq = max(0.0, corkscrew_freq + rng.randf_range(-corkscrew_freq_jitter, corkscrew_freq_jitter))
-		var delay := rng.randf_range(0.0, fire_jitter)
-		var phase := rng.randf_range(0.0, TAU)
-		missile.launch(aim_point, heading, delay, phase)
+		_pending.append({
+			"delay": rng.randf_range(0.0, fire_jitter),
+			"aim_point": aim_point,
+			"heading": heading,
+			"phase": rng.randf_range(0.0, TAU),
+			"amount": max(0.0, corkscrew_amount + rng.randf_range(-corkscrew_amount_jitter, corkscrew_amount_jitter)),
+			"freq": max(0.0, corkscrew_freq + rng.randf_range(-corkscrew_freq_jitter, corkscrew_freq_jitter)),
+		})
+
+func _release_pending(delta: float) -> void:
+	if _pending.is_empty():
+		return
+	var still_waiting: Array = []
+	for launch in _pending:
+		launch.delay -= delta
+		if launch.delay <= 0.0:
+			_spawn_missile(launch)
+		else:
+			still_waiting.append(launch)
+	_pending = still_waiting
+
+func _spawn_missile(launch: Dictionary) -> void:
+	var missile := preload("res://scenes/missile.tscn").instantiate()
+	get_tree().current_scene.add_child(missile)
+	missile.global_position = global_position
+	missile.speed = missile_speed
+	missile.turn_rate_deg = missile_turn_rate_deg
+	missile.corkscrew_amount = launch.amount
+	missile.corkscrew_freq = launch.freq
+	missile.launch(launch.aim_point, launch.heading, launch.phase)
 
 func _update_aim_ray() -> void:
 	_aim_mesh.clear_surfaces()
