@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://bmissile00001"]
+
+[ext_resource type="Script" path="res://scripts/missile.gd" id="1_missile"]
+
+[sub_resource type="BoxMesh" id="TrailMesh"]
+size = Vector3(0.15, 0.15, 1.0)
+
+[sub_resource type="StandardMaterial3D" id="Mat_trail"]
+albedo_color = Color(1, 0.1, 0.1, 1)
+emission_enabled = true
+emission = Color(1, 0.05, 0.05, 1)
+emission_energy_multiplier = 6.0
+
+[node name="Missile" type="Node3D"]
+script = ExtResource("1_missile")
+
+[node name="Trail" type="MeshInstance3D" parent="."]
+mesh = SubResource("TrailMesh")
+surface_material_override/0 = SubResource("Mat_trail")
