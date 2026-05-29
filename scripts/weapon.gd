@@ -3,11 +3,14 @@
 extends Node3D
 
 @export var missile_count: int = 16
-@export var spread_deg: float = 75.0
+@export var spread_deg: float = 90.0
 @export var aim_distance: float = 200.0
 @export var cooldown: float = 0.6
-@export var missile_speed: float = 35.0
-@export var missile_turn_rate_deg: float = 160.0
+@export var missile_speed: float = 20.0
+@export var missile_turn_rate_deg: float = 100.0
+@export var fire_jitter: float = 0.25  # max random launch delay per missile, seconds
+@export var corkscrew_amount: float = 0.05
+@export var corkscrew_freq: float = 9.0
 @export var show_aim_ray: bool = true
 
 var _cooldown_left: float = 0.0
@@ -48,6 +51,8 @@ func _fire() -> void:
 	_seed += 1
 	var headings := SalvoSpread.scatter(aim_dir, missile_count, deg_to_rad(spread_deg), _seed)
 
+	var rng := RandomNumberGenerator.new()
+	rng.seed = _seed
 	var missile_scene := preload("res://scenes/missile.tscn")
 	for heading in headings:
 		var missile := missile_scene.instantiate()
@@ -55,7 +60,11 @@ func _fire() -> void:
 		missile.global_position = global_position
 		missile.speed = missile_speed
 		missile.turn_rate_deg = missile_turn_rate_deg
-		missile.launch(aim_point, heading)
+		missile.corkscrew_amount = corkscrew_amount
+		missile.corkscrew_freq = corkscrew_freq
+		var delay := rng.randf_range(0.0, fire_jitter)
+		var phase := rng.randf_range(0.0, TAU)
+		missile.launch(aim_point, heading, delay, phase)
 
 func _update_aim_ray() -> void:
 	_aim_mesh.clear_surfaces()

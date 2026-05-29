@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://bmain000001"]
+[gd_scene load_steps=11 format=3 uid="uid://bmain000001"]
 
 [ext_resource type="Script" path="res://scripts/player.gd" id="1_player"]
 [ext_resource type="Script" path="res://scripts/camera_rig.gd" id="2_camera"]
@@ -16,6 +16,9 @@ albedo_color = Color(0.18, 0.2, 0.22, 1)
 size = Vector3(200, 0.2, 200)
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_1"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_player"]
+albedo_color = Color(0.2, 0.55, 0.95, 1)
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape_1"]
 
@@ -45,6 +48,7 @@ script = ExtResource("1_player")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Player"]
 mesh = SubResource("CapsuleMesh_1")
+surface_material_override/0 = SubResource("Mat_player")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Player"]
 shape = SubResource("CapsuleShape_1")
@@ -78,3 +82,27 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1, -35)
 
 [node name="Target4" parent="Targets" instance=ExtResource("3_target")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 1, -30)
+
+[node name="Target5" parent="Targets" instance=ExtResource("3_target")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 1, -40)
+
+[node name="Target6" parent="Targets" instance=ExtResource("3_target")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -50)
+
+[node name="Target7" parent="Targets" instance=ExtResource("3_target")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 1, -55)
+
+[node name="Target8" parent="Targets" instance=ExtResource("3_target")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 1, -60)
+
+[node name="Target9" parent="Targets" instance=ExtResource("3_target")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35, 1, -45)
+
+[node name="Target10" parent="Targets" instance=ExtResource("3_target")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35, 1, -22)
+
+[node name="Target11" parent="Targets" instance=ExtResource("3_target")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 1, -68)
+
+[node name="Target12" parent="Targets" instance=ExtResource("3_target")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 1, -45)

@@ -12,6 +12,9 @@ const PARAMS := [
 	["../Player/Weapon", "spread_deg", 0.0, 120.0, 1.0],
 	["../Player/Weapon", "missile_speed", 5.0, 120.0, 1.0],
 	["../Player/Weapon", "missile_turn_rate_deg", 20.0, 400.0, 5.0],
+	["../Player/Weapon", "fire_jitter", 0.0, 1.0, 0.05],
+	["../Player/Weapon", "corkscrew_amount", 0.0, 0.1, 0.005],
+	["../Player/Weapon", "corkscrew_freq", 0.0, 25.0, 0.5],
 	["../Player/Weapon", "cooldown", 0.1, 2.0, 0.05],
 ]
 
