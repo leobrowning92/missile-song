@@ -4,10 +4,19 @@ extends CanvasLayer
 
 # Each entry: target node path, property name, min, max, step.
 const PARAMS := [
-	["../Player", "fly_speed", 4.0, 60.0, 1.0],
-	["../Player", "fly_accel", 1.0, 20.0, 0.5],
-	["../Player", "fly_vertical_speed", 4.0, 40.0, 1.0],
-	["../Player/CameraRig", "mouse_sensitivity", 0.0005, 0.01, 0.0005],
+	["../Player", "pitch_rate", 0.5, 5.0, 0.1],
+	["../Player", "roll_rate", 0.5, 6.0, 0.1],
+	["../Player", "turn_rate", 0.2, 4.0, 0.1],
+	["../Player", "auto_level_rate", 0.0, 5.0, 0.1],
+	["../Player", "cruise_thrust", 5.0, 80.0, 1.0],
+	["../Player", "boost_thrust", 0.0, 80.0, 1.0],
+	["../Player", "brake_thrust", 0.0, 80.0, 1.0],
+	["../Player", "drag", 0.1, 3.0, 0.05],
+	["../Player", "min_speed", 0.0, 30.0, 1.0],
+	["../Player", "max_speed", 20.0, 120.0, 1.0],
+	["../Player", "velocity_responsiveness", 0.2, 8.0, 0.1],
+	["../Player", "debug_line_len", 2.0, 40.0, 1.0],
+	["../Player/CameraRig", "camera_pitch", -1.0, 0.3, 0.05],
 	["../Player/Weapon", "missile_count", 1.0, 40.0, 1.0],
 	["../Player/Weapon", "spread_deg", 0.0, 120.0, 1.0],
 	["../Player/Weapon", "missile_speed", 5.0, 120.0, 1.0],

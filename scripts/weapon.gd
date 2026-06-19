@@ -43,8 +43,8 @@ func _process(delta: float) -> void:
 	_cooldown_left = max(0.0, _cooldown_left - delta)
 	_update_aim_ray()
 	_release_pending(delta)
-	# Only fire in "fly mode" so clicking the debug panel doesn't launch a salvo.
-	if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED \
+	# Only fire while flying (reticle hidden) so clicking the debug panel doesn't launch a salvo.
+	if Input.mouse_mode == Input.MOUSE_MODE_CONFINED_HIDDEN \
 			and Input.is_action_pressed("fire") and _cooldown_left <= 0.0:
 		_fire()
 		_cooldown_left = cooldown
@@ -108,9 +108,13 @@ func _ensure_camera() -> bool:
 	return camera != null
 
 func _crosshair_aim_point() -> Vector3:
-	var center := get_viewport().get_visible_rect().size * 0.5
-	var ray_from := camera.project_ray_origin(center)
-	var ray_dir := camera.project_ray_normal(center)
+	# Aim from the mouse reticle; fall back to screen center if the cursor is off-window.
+	var screen := get_viewport().get_mouse_position()
+	var rect := get_viewport().get_visible_rect()
+	if not rect.has_point(screen):
+		screen = rect.size * 0.5
+	var ray_from := camera.project_ray_origin(screen)
+	var ray_dir := camera.project_ray_normal(screen)
 	var space := get_world_3d().direct_space_state
 	var query := PhysicsRayQueryParameters3D.create(ray_from, ray_from + ray_dir * aim_distance, 0x1)
 	var hit := space.intersect_ray(query)

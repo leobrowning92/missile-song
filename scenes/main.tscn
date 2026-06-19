@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://btarget00001" path="res://scenes/target.tscn" id="3_target"]
 [ext_resource type="Script" path="res://scripts/weapon.gd" id="4_weapon"]
 [ext_resource type="Script" path="res://scripts/debug_panel.gd" id="5_debug"]
+[ext_resource type="Script" path="res://scripts/reticle.gd" id="6_reticle"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_1"]
 size = Vector2(200, 200)
@@ -68,6 +69,15 @@ script = ExtResource("4_weapon")
 
 [node name="DebugPanel" type="CanvasLayer" parent="."]
 script = ExtResource("5_debug")
+
+[node name="ReticleLayer" type="CanvasLayer" parent="."]
+
+[node name="Reticle" type="Control" parent="ReticleLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("6_reticle")
 
 [node name="Targets" type="Node3D" parent="."]
 
