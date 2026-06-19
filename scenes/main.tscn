@@ -6,6 +6,7 @@
 [ext_resource type="Script" path="res://scripts/weapon.gd" id="4_weapon"]
 [ext_resource type="Script" path="res://scripts/debug_panel.gd" id="5_debug"]
 [ext_resource type="Script" path="res://scripts/reticle.gd" id="6_reticle"]
+[ext_resource type="Script" path="res://scripts/arrowhead_mesh.gd" id="7_arrowhead"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_1"]
 size = Vector2(200, 200)
@@ -15,8 +16,6 @@ albedo_color = Color(0.18, 0.2, 0.22, 1)
 
 [sub_resource type="BoxShape3D" id="GroundShape"]
 size = Vector3(200, 0.2, 200)
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_1"]
 
 [sub_resource type="StandardMaterial3D" id="Mat_player"]
 albedo_color = Color(0.2, 0.55, 0.95, 1)
@@ -48,8 +47,8 @@ collision_mask = 1
 script = ExtResource("1_player")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Player"]
-mesh = SubResource("CapsuleMesh_1")
-surface_material_override/0 = SubResource("Mat_player")
+material_override = SubResource("Mat_player")
+script = ExtResource("7_arrowhead")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Player"]
 shape = SubResource("CapsuleShape_1")
