@@ -4,7 +4,7 @@ extends StaticBody3D
 
 @export var noise_seed: int = 1
 @export var frequency: float = 0.015
-@export var amplitude: float = 8.0
+@export var amplitude: float = 24.0
 @export var size: float = 200.0       # world span on each side
 @export var resolution: int = 64      # vertices per side
 @export var color: Color = Color(0.18, 0.2, 0.22)
