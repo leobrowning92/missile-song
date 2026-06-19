@@ -3,7 +3,7 @@
 extends CharacterBody3D
 
 @export var pitch_rate: float = 1.8          # rad/s, nose up/down from W/S
-@export var roll_rate: float = 3.0           # rad/s, bank from A/D
+@export var roll_rate: float = 1.5           # rad/s, bank from A/D
 @export var turn_rate: float = 2.2           # rad/s yaw at full bank
 @export var auto_level_rate: float = 2.0     # rad/s wings return to level when no roll input
 
@@ -12,7 +12,7 @@ extends CharacterBody3D
 @export var brake_thrust: float = 25.0       # thrust removed while braking
 @export var drag: float = 1.0
 @export var min_speed: float = 6.0
-@export var max_speed: float = 90.0
+@export var max_speed: float = 16.0          # 80% of the missile's 20 u/s so missiles can catch you
 
 @export var velocity_responsiveness: float = 2.5  # how fast velocity steers to the nose
 @export var show_debug_lines: bool = true
