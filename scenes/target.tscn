@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://btarget00001"]
+[gd_scene load_steps=9 format=3 uid="uid://btarget00001"]
 
 [ext_resource type="Script" path="res://scripts/target.gd" id="1_target"]
 [ext_resource type="Script" path="res://scripts/aa_gun.gd" id="2_aagun"]
@@ -13,8 +13,11 @@ albedo_color = Color(0.95, 0.55, 0.1, 1)
 [sub_resource type="SphereShape3D" id="SphereShape3D_1"]
 radius = 1.0
 
+[sub_resource type="BoxMesh" id="MountMesh"]
+size = Vector3(0.7, 0.7, 0.9)
+
 [sub_resource type="BoxMesh" id="BarrelMesh"]
-size = Vector3(0.15, 0.15, 2.0)
+size = Vector3(0.22, 0.22, 3.0)
 
 [sub_resource type="StandardMaterial3D" id="Mat_barrel"]
 albedo_color = Color(0.1, 0.1, 0.12, 1)
@@ -33,9 +36,31 @@ shape = SubResource("SphereShape3D_1")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 script = ExtResource("2_aagun")
 
-[node name="Barrel" type="MeshInstance3D" parent="AaGun"]
+[node name="Barrel" type="Node3D" parent="AaGun"]
+
+[node name="Mount" type="MeshInstance3D" parent="AaGun/Barrel"]
+mesh = SubResource("MountMesh")
+surface_material_override/0 = SubResource("Mat_barrel")
+
+[node name="BarrelTL" type="MeshInstance3D" parent="AaGun/Barrel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.28, 0.28, -1.5)
+mesh = SubResource("BarrelMesh")
+surface_material_override/0 = SubResource("Mat_barrel")
+
+[node name="BarrelTR" type="MeshInstance3D" parent="AaGun/Barrel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.28, 0.28, -1.5)
+mesh = SubResource("BarrelMesh")
+surface_material_override/0 = SubResource("Mat_barrel")
+
+[node name="BarrelBL" type="MeshInstance3D" parent="AaGun/Barrel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.28, -0.28, -1.5)
+mesh = SubResource("BarrelMesh")
+surface_material_override/0 = SubResource("Mat_barrel")
+
+[node name="BarrelBR" type="MeshInstance3D" parent="AaGun/Barrel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.28, -0.28, -1.5)
 mesh = SubResource("BarrelMesh")
 surface_material_override/0 = SubResource("Mat_barrel")
 
 [node name="Muzzle" type="Node3D" parent="AaGun/Barrel"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3.0)

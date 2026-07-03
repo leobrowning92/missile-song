@@ -3,10 +3,10 @@
 extends Node3D
 
 @export var turn_rate_deg: float = 60.0     # how fast the barrel can slew
-@export var detection_range: float = 80.0   # only fires at missiles within this
-@export var fire_interval: float = 0.35     # seconds between rounds
+@export var detection_range: float = 35.0   # only fires at missiles within this
+@export var fire_interval: float = 0.07     # seconds between rounds
 @export var tracer_speed: float = 30.0
-@export var tracer_kill_radius: float = 3.0
+@export var tracer_kill_radius: float = 1.5
 
 var _aim: Vector3 = Vector3.FORWARD
 var _fire_cooldown: float = 0.0
