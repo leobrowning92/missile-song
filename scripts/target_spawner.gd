@@ -14,7 +14,7 @@ extends Node3D
 @export var gun_turn_rate_deg: float = 30.0
 @export var gun_tracer_speed: float = 30.0
 @export var gun_detection_range: float = 70.0
-@export var gun_rpm: float = 857.0  # rounds per minute; converted to each gun's fire interval
+@export var gun_rpm: float = 330.0  # rounds per minute; converted to each gun's fire interval
 
 func _process(_delta: float) -> void:
 	var fire_interval: float = 60.0 / max(1.0, gun_rpm)
