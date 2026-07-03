@@ -2,8 +2,8 @@
 # ABOUTME: fires slow, dead-straight tracer rounds at it when one is within range.
 extends Node3D
 
-@export var turn_rate_deg: float = 60.0     # how fast the barrel can slew
-@export var detection_range: float = 35.0   # only fires at missiles within this
+@export var turn_rate_deg: float = 30.0     # how fast the barrel can slew
+@export var detection_range: float = 70.0   # only fires at threats within this
 @export var fire_interval: float = 0.07     # seconds between rounds
 @export var tracer_speed: float = 30.0
 @export var tracer_kill_radius: float = 1.5
@@ -14,10 +14,13 @@ var _fire_cooldown: float = 0.0
 @onready var barrel: Node3D = $Barrel
 @onready var muzzle: Node3D = $Barrel/Muzzle
 
+func _ready() -> void:
+	add_to_group("guns")
+
 func _physics_process(delta: float) -> void:
 	_fire_cooldown = max(0.0, _fire_cooldown - delta)
 
-	var target := _nearest_missile()
+	var target := _nearest_threat()
 	if target == null:
 		return
 
@@ -30,15 +33,17 @@ func _physics_process(delta: float) -> void:
 		_fire()
 		_fire_cooldown = fire_interval
 
-func _nearest_missile() -> Node3D:
-	var missiles := get_tree().get_nodes_in_group("missiles")
+# The nearest missile, or the player if one is closer — both are things tracers kill.
+func _nearest_threat() -> Node3D:
+	var threats: Array = get_tree().get_nodes_in_group("missiles").duplicate()
+	threats.append_array(get_tree().get_nodes_in_group("player"))
 	var points: Array = []
-	for missile in missiles:
-		points.append(missile.global_position)
+	for threat in threats:
+		points.append(threat.global_position)
 	var i := AaTargeting.nearest_index(global_position, points)
 	if i < 0:
 		return null
-	return missiles[i]
+	return threats[i]
 
 func _orient_barrel() -> void:
 	var up := Vector3.UP if abs(_aim.dot(Vector3.UP)) < 0.999 else Vector3.RIGHT

@@ -18,14 +18,27 @@ extends CharacterBody3D
 @export var show_debug_lines: bool = true
 @export var debug_line_len: float = 12.0
 
+@export var max_health: int = 100  # tracer hits the aircraft can absorb before going down
+
+var health: int
+
 var _speed: float = 30.0
 
 var _debug_mesh: ImmediateMesh
 var _debug_line: MeshInstance3D
 
 func _ready() -> void:
+	add_to_group("player")
+	health = max_health
 	_speed = clamp(cruise_thrust / drag, min_speed, max_speed)
 	_setup_debug_lines()
+
+# Absorb one tracer hit; the GameManager watches health to end the run.
+func take_hit() -> void:
+	health = max(0, health - 1)
+
+func is_alive() -> bool:
+	return health > 0
 
 func _physics_process(delta: float) -> void:
 	_integrate_orientation(delta)

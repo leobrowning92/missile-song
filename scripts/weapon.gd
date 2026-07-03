@@ -3,12 +3,12 @@
 extends Node3D
 
 @export var missile_count: int = 16
-@export var spread_deg: float = 90.0
+@export var spread_deg: float = 120.0
 @export var aim_distance: float = 200.0
 @export var cooldown: float = 0.6
 @export var missile_speed: float = 20.0
 @export var missile_turn_rate_deg: float = 100.0
-@export var fire_jitter: float = 0.5  # max random launch delay per missile, seconds
+@export var fire_jitter: float = 1.0  # max random launch delay per missile, seconds
 @export var corkscrew_amount: float = 0.02      # mean helix radius
 @export var corkscrew_amount_jitter: float = 0.02  # +/- variation per missile
 @export var corkscrew_freq: float = 9.0         # mean helix rate

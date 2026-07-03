@@ -27,6 +27,10 @@ const PARAMS := [
 	["../Player/Weapon", "corkscrew_freq", 0.0, 25.0, 0.5],
 	["../Player/Weapon", "corkscrew_freq_jitter", 0.0, 10.0, 0.5],
 	["../Player/Weapon", "cooldown", 0.1, 2.0, 0.05],
+	["../TargetSpawner", "gun_turn_rate_deg", 5.0, 180.0, 1.0],
+	["../TargetSpawner", "gun_tracer_speed", 5.0, 120.0, 1.0],
+	["../TargetSpawner", "gun_detection_range", 10.0, 200.0, 5.0],
+	["../TargetSpawner", "gun_rpm", 30.0, 1500.0, 10.0],
 ]
 
 var _container: VBoxContainer

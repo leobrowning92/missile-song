@@ -1,5 +1,5 @@
 # ABOUTME: A slow, dead-straight AA tracer round — flies along its fixed launch
-# ABOUTME: heading and destroys any missile that comes within kill_radius.
+# ABOUTME: heading and hits any missile or the player that comes within kill_radius.
 extends Node3D
 
 @export var speed: float = 30.0
@@ -25,14 +25,15 @@ func _physics_process(delta: float) -> void:
 
 	global_position += _heading * speed * delta
 
-	var missile := _missile_within_kill_radius()
-	if missile != null:
-		missile.take_hit()
+	var victim := _victim_within_kill_radius()
+	if victim != null:
+		victim.take_hit()
 		queue_free()
 
-func _missile_within_kill_radius() -> Node3D:
+func _victim_within_kill_radius() -> Node3D:
 	var kill_sq := kill_radius * kill_radius
-	for missile in get_tree().get_nodes_in_group("missiles"):
-		if global_position.distance_squared_to(missile.global_position) <= kill_sq:
-			return missile
+	for group in ["missiles", "player"]:
+		for node in get_tree().get_nodes_in_group(group):
+			if global_position.distance_squared_to(node.global_position) <= kill_sq:
+				return node
 	return null
