@@ -27,6 +27,7 @@ func launch(target_point: Vector3, initial_heading: Vector3, phase: float = 0.0)
 	_phase = phase
 
 func _ready() -> void:
+	add_to_group("missiles")
 	_smoke = preload("res://scenes/smoke_trail.tscn").instantiate()
 	get_tree().current_scene.add_child(_smoke)
 
@@ -76,6 +77,12 @@ func _on_impact(hit: Dictionary) -> void:
 	if body != null and body.has_method("take_damage"):
 		body.take_damage(damage)
 	_spawn_bloom(hit.position)
+	_finish()
+	queue_free()
+
+# Shot down by AA fire: blooms where it dies and cleans up its smoke.
+func take_hit() -> void:
+	_spawn_bloom(global_position)
 	_finish()
 	queue_free()
 

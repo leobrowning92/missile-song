@@ -1,22 +1,41 @@
-[gd_scene load_steps=5 format=3 uid="uid://btarget00001"]
+[gd_scene load_steps=8 format=3 uid="uid://btarget00001"]
 
 [ext_resource type="Script" path="res://scripts/target.gd" id="1_target"]
+[ext_resource type="Script" path="res://scripts/aa_gun.gd" id="2_aagun"]
 
-[sub_resource type="BoxMesh" id="BoxMesh_1"]
-size = Vector3(2, 2, 2)
+[sub_resource type="SphereMesh" id="SphereMesh_1"]
+radius = 1.0
+height = 2.0
 
 [sub_resource type="StandardMaterial3D" id="Mat_target"]
 albedo_color = Color(0.95, 0.55, 0.1, 1)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_1"]
-size = Vector3(2, 2, 2)
+[sub_resource type="SphereShape3D" id="SphereShape3D_1"]
+radius = 1.0
+
+[sub_resource type="BoxMesh" id="BarrelMesh"]
+size = Vector3(0.15, 0.15, 2.0)
+
+[sub_resource type="StandardMaterial3D" id="Mat_barrel"]
+albedo_color = Color(0.1, 0.1, 0.12, 1)
 
 [node name="Target" type="StaticBody3D"]
 script = ExtResource("1_target")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
-mesh = SubResource("BoxMesh_1")
+mesh = SubResource("SphereMesh_1")
 surface_material_override/0 = SubResource("Mat_target")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
-shape = SubResource("BoxShape3D_1")
+shape = SubResource("SphereShape3D_1")
+
+[node name="AaGun" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+script = ExtResource("2_aagun")
+
+[node name="Barrel" type="MeshInstance3D" parent="AaGun"]
+mesh = SubResource("BarrelMesh")
+surface_material_override/0 = SubResource("Mat_barrel")
+
+[node name="Muzzle" type="Node3D" parent="AaGun/Barrel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)

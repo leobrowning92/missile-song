@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://btracer00001"]
+
+[ext_resource type="Script" path="res://scripts/tracer.gd" id="1_tracer"]
+
+[sub_resource type="BoxMesh" id="TracerMesh"]
+size = Vector3(0.25, 0.25, 1.2)
+
+[sub_resource type="StandardMaterial3D" id="Mat_tracer"]
+albedo_color = Color(1, 0.9, 0.3, 1)
+emission_enabled = true
+emission = Color(1, 0.8, 0.2, 1)
+emission_energy_multiplier = 8.0
+
+[node name="Tracer" type="Node3D"]
+script = ExtResource("1_tracer")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("TracerMesh")
+surface_material_override/0 = SubResource("Mat_tracer")
