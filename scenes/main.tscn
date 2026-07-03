@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://bmain000001"]
+[gd_scene load_steps=13 format=3 uid="uid://bmain000001"]
 
 [ext_resource type="Script" path="res://scripts/player.gd" id="1_player"]
 [ext_resource type="Script" path="res://scripts/camera_rig.gd" id="2_camera"]
@@ -10,6 +10,7 @@
 [ext_resource type="Script" path="res://scripts/terrain.gd" id="8_terrain"]
 [ext_resource type="Script" path="res://scripts/target_spawner.gd" id="9_spawner"]
 [ext_resource type="Script" path="res://scripts/pause.gd" id="10_pause"]
+[ext_resource type="Script" path="res://scripts/game_manager.gd" id="11_game"]
 
 [sub_resource type="StandardMaterial3D" id="Mat_player"]
 albedo_color = Color(0.2, 0.55, 0.95, 1)
@@ -71,3 +72,28 @@ script = ExtResource("6_reticle")
 [node name="TargetSpawner" type="Node3D" parent="."]
 script = ExtResource("9_spawner")
 terrain_path = NodePath("../Terrain")
+
+[node name="GameManager" type="CanvasLayer" parent="."]
+script = ExtResource("11_game")
+
+[node name="Hud" type="Label" parent="GameManager"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -260.0
+offset_top = 12.0
+offset_right = -12.0
+grow_horizontal = 0
+horizontal_alignment = 2
+theme_override_colors/font_color = Color(1, 0.95, 0.3, 1)
+theme_override_font_sizes/font_size = 28
+text = "00:00.000    0/0"
+
+[node name="Splash" type="Label" parent="GameManager"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_colors/font_color = Color(1, 0.9, 0.1, 1)
+theme_override_font_sizes/font_size = 72
+horizontal_alignment = 1
+vertical_alignment = 1

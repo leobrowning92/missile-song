@@ -9,6 +9,7 @@ var health: float
 @onready var mesh: MeshInstance3D = $MeshInstance3D
 
 func _ready() -> void:
+	add_to_group("targets")
 	health = max_health
 
 func take_damage(amount: float) -> void:

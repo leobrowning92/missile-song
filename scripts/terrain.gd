@@ -7,7 +7,7 @@ extends StaticBody3D
 @export var amplitude: float = 24.0
 @export var size: float = 200.0       # world span on each side
 @export var resolution: int = 64      # vertices per side
-@export var color: Color = Color(0.18, 0.2, 0.22)
+@export var color: Color = Color(0.2, 0.42, 0.18)
 
 var _height: TerrainHeight
 

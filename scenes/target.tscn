@@ -8,7 +8,7 @@ radius = 1.0
 height = 2.0
 
 [sub_resource type="StandardMaterial3D" id="Mat_target"]
-albedo_color = Color(0.95, 0.55, 0.1, 1)
+albedo_color = Color(0.76, 0.7, 0.45, 1)
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_1"]
 radius = 1.0
@@ -17,10 +17,10 @@ radius = 1.0
 size = Vector3(0.7, 0.7, 0.9)
 
 [sub_resource type="BoxMesh" id="BarrelMesh"]
-size = Vector3(0.22, 0.22, 3.0)
+size = Vector3(0.22, 0.22, 4.5)
 
 [sub_resource type="StandardMaterial3D" id="Mat_barrel"]
-albedo_color = Color(0.1, 0.1, 0.12, 1)
+albedo_color = Color(0.55, 0.5, 0.32, 1)
 
 [node name="Target" type="StaticBody3D"]
 script = ExtResource("1_target")
@@ -43,24 +43,24 @@ mesh = SubResource("MountMesh")
 surface_material_override/0 = SubResource("Mat_barrel")
 
 [node name="BarrelTL" type="MeshInstance3D" parent="AaGun/Barrel"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.28, 0.28, -1.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.28, 0.28, -2.25)
 mesh = SubResource("BarrelMesh")
 surface_material_override/0 = SubResource("Mat_barrel")
 
 [node name="BarrelTR" type="MeshInstance3D" parent="AaGun/Barrel"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.28, 0.28, -1.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.28, 0.28, -2.25)
 mesh = SubResource("BarrelMesh")
 surface_material_override/0 = SubResource("Mat_barrel")
 
 [node name="BarrelBL" type="MeshInstance3D" parent="AaGun/Barrel"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.28, -0.28, -1.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.28, -0.28, -2.25)
 mesh = SubResource("BarrelMesh")
 surface_material_override/0 = SubResource("Mat_barrel")
 
 [node name="BarrelBR" type="MeshInstance3D" parent="AaGun/Barrel"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.28, -0.28, -1.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.28, -0.28, -2.25)
 mesh = SubResource("BarrelMesh")
 surface_material_override/0 = SubResource("Mat_barrel")
 
 [node name="Muzzle" type="Node3D" parent="AaGun/Barrel"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3.0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4.5)

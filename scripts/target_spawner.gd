@@ -4,7 +4,7 @@ extends Node3D
 
 @export var terrain_path: NodePath
 @export var target_scene: PackedScene = preload("res://scenes/target.tscn")
-@export var target_count: int = 8
+@export var target_count: int = 10
 @export var scatter_seed: int = 1
 @export var area_size: float = 160.0   # spawn within this square, kept inside the terrain
 @export var height_offset: float = 1.0 # lifts the 2-unit box so it rests on the surface
